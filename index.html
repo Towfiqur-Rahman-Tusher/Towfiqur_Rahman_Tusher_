@@ -1,0 +1,607 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+  <title>Towfiqur Rahman | Portfolio</title>
+  <!-- Google Fonts: Professional & Modern -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700&display=swap" rel="stylesheet">
+  <!-- Font Awesome 6 (free icons) -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      transition: background-color 0.25s ease, color 0.2s ease, border-color 0.2s ease;
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      scroll-behavior: smooth;
+      line-height: 1.5;
+    }
+
+    /* Light Theme (default) */
+    :root {
+      --bg-primary: #ffffff;
+      --bg-secondary: #f8fafc;
+      --text-primary: #0f172a;
+      --text-secondary: #334155;
+      --card-bg: #ffffff;
+      --card-border: #e2e8f0;
+      --nav-bg: rgba(255, 255, 255, 0.9);
+      --shadow-sm: 0 10px 25px -5px rgba(0, 0, 0, 0.05), 0 8px 10px -6px rgba(0, 0, 0, 0.02);
+      --accent: #3b82f6;
+      --accent-hover: #2563eb;
+      --btn-outline: #cbd5e1;
+      --footer-bg: #f1f5f9;
+    }
+
+    body.dark {
+      --bg-primary: #101023;
+      --bg-secondary: #1e293b;
+      --text-primary: #f1f5f9;
+      --text-secondary: #cbd5e6;
+      --card-bg: #1e293b;
+      --card-border: #334155;
+      --nav-bg: rgba(15, 23, 42, 0.92);
+      --shadow-sm: 0 10px 25px -5px rgba(0, 0, 0, 0.3);
+      --accent: #60a5fa;
+      --accent-hover: #93c5fd;
+      --btn-outline: #475569;
+      --footer-bg: #0f172a;
+    }
+
+    body {
+      background-color: var(--bg-primary);
+      color: var(--text-primary);
+    }
+
+    /* container */
+    .container {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 0 2rem;
+    }
+
+    /* navigation */
+    nav {
+      position: sticky;
+      top: 0;
+      backdrop-filter: blur(12px);
+      background-color: var(--nav-bg);
+      z-index: 100;
+      border-bottom: 1px solid var(--card-border);
+      padding: 1rem 0;
+    }
+    .nav-container {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 0 2rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+    .logo {
+      font-weight: 700;
+      font-size: 1.5rem;
+      letter-spacing: -0.02em;
+      background: linear-gradient(135deg, var(--accent), #8b5cf6);
+      background-clip: text;
+      -webkit-background-clip: text;
+      color: transparent;
+    }
+    .nav-links {
+      display: flex;
+      gap: 2rem;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+    .nav-links a {
+      text-decoration: none;
+      font-weight: 500;
+      color: var(--text-primary);
+      transition: color 0.2s;
+    }
+    .nav-links a:hover {
+      color: var(--accent);
+    }
+    .theme-toggle {
+      background: var(--card-border);
+      border: none;
+      font-size: 1.25rem;
+      cursor: pointer;
+      padding: 0.5rem 0.8rem;
+      border-radius: 2rem;
+      color: var(--text-primary);
+      background-color: var(--bg-secondary);
+      transition: 0.2s;
+    }
+    .theme-toggle:hover {
+      background-color: var(--accent);
+      color: white;
+    }
+
+    /* sections */
+    section {
+      padding: 5rem 0;
+      border-bottom: 1px solid var(--card-border);
+    }
+    .section-title {
+      font-size: 2rem;
+      font-weight: 700;
+      margin-bottom: 2.5rem;
+      letter-spacing: -0.02em;
+      border-left: 5px solid var(--accent);
+      padding-left: 1rem;
+    }
+
+    /* home grid */
+    .home-grid {
+      display: flex;
+      align-items: center;
+      gap: 3rem;
+      flex-wrap: wrap;
+    }
+    .home-content {
+      flex: 1;
+    }
+    .home-image {
+      flex: 1;
+      text-align: center;
+    }
+    .profile-img {
+      width: 280px;
+      height: 280px;
+      object-fit: cover;
+      border-radius: 50%;
+      box-shadow: var(--shadow-sm);
+      border: 4px solid var(--accent);
+    }
+    .social-icons {
+      margin: 1.5rem 0;
+      display: flex;
+      gap: 1.2rem;
+    }
+    .social-icons a {
+      color: var(--text-secondary);
+      font-size: 1.6rem;
+      transition: 0.2s;
+    }
+    .social-icons a:hover {
+      color: var(--accent);
+      transform: translateY(-3px);
+    }
+    .btn-group {
+      display: flex;
+      gap: 1rem;
+      flex-wrap: wrap;
+      margin-top: 1rem;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.7rem 1.5rem;
+      border-radius: 2rem;
+      font-weight: 600;
+      text-decoration: none;
+      transition: 0.2s;
+      border: 1px solid var(--btn-outline);
+      background: transparent;
+      color: var(--text-primary);
+      cursor: pointer;
+    }
+    .btn-primary {
+      background: var(--accent);
+      border: none;
+      color: white;
+    }
+    .btn-primary:hover {
+      background: var(--accent-hover);
+      transform: translateY(-2px);
+    }
+    .btn-outline:hover {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: white;
+    }
+
+    /* about cards */
+    .about-details {
+      display: flex;
+      flex-direction: column;
+      gap: 2rem;
+    }
+    .info-grid {
+      display: flex;
+      gap: 2rem;
+      flex-wrap: wrap;
+      justify-content: space-between;
+    }
+    .info-card {
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      border-radius: 1.5rem;
+      padding: 1.5rem;
+      flex: 1;
+      box-shadow: var(--shadow-sm);
+    }
+    .github-link {
+      margin-top: 1rem;
+      display: inline-block;
+    }
+
+    /* projects grid */
+    .projects-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 2rem;
+    }
+    .project-card {
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      border-radius: 1.5rem;
+      padding: 1.5rem;
+      transition: transform 0.2s, box-shadow 0.2s;
+      box-shadow: var(--shadow-sm);
+    }
+    .project-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 20px 30px -12px rgba(0, 0, 0, 0.2);
+    }
+    .project-icon {
+      font-size: 2.5rem;
+      margin-bottom: 1rem;
+      color: var(--accent);
+    }
+    .project-title {
+      font-size: 1.4rem;
+      font-weight: 600;
+      margin-bottom: 0.75rem;
+    }
+
+    /* comment form */
+    .feedback-form {
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      border-radius: 1.5rem;
+      padding: 2rem;
+      max-width: 700px;
+      margin-top: 1rem;
+    }
+    .form-group {
+      margin-bottom: 1.2rem;
+    }
+    input, textarea {
+      width: 100%;
+      padding: 0.9rem;
+      border-radius: 1rem;
+      border: 1px solid var(--card-border);
+      background: var(--bg-primary);
+      color: var(--text-primary);
+      font-family: 'Inter', sans-serif;
+      font-size: 1rem;
+    }
+    textarea {
+      min-height: 120px;
+      resize: vertical;
+    }
+    .status-msg {
+      margin-top: 1rem;
+      font-weight: 500;
+    }
+
+    footer {
+      background-color: var(--footer-bg);
+      text-align: center;
+      padding: 2rem;
+      font-size: 0.9rem;
+      color: var(--text-secondary);
+    }
+
+    @media (max-width: 768px) {
+      .container {
+        padding: 0 1.5rem;
+      }
+      .home-grid {
+        flex-direction: column-reverse;
+        text-align: center;
+      }
+      .social-icons {
+        justify-content: center;
+      }
+      .btn-group {
+        justify-content: center;
+      }
+      .nav-links {
+        gap: 1rem;
+      }
+    }
+    button, .btn {
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-container">
+    <div class="logo">Tusher.dev</div>
+    <div class="nav-links">
+      <a href="#home">Home</a>
+      <a href="#about">About</a>
+      <a href="#projects">Projects</a>
+      <a href="#feedback">Feedback</a>
+      <button class="theme-toggle" id="themeToggleBtn" aria-label="Dark/Light mode">
+        <i class="fas fa-moon"></i>
+      </button>
+    </div>
+  </div>
+</nav>
+
+<main>
+  <!-- HOME SECTION -->
+  <section id="home">
+    <div class="container">
+      <div class="home-grid">
+        <div class="home-content">
+          <h1 style="font-size: 2.8rem; font-weight: 700;">Hi, I'm <span style="color: var(--accent);">Towfiqur Rahman</span></h1>
+          <p style="font-size: 1.2rem; margin: 1rem 0 1rem 0; color: var(--text-secondary);">Full-stack developer & AI enthusiast. I craft modern web and mobile solutions with passion and precision.</p>
+          <div class="social-icons">
+            <a href="https://linkedin.com/in/towfiqur-rahman" target="_blank"><i class="fab fa-linkedin"></i></a>
+            <a href="https://github.com/Towfiqur-Rahman-Tusher" target="_blank"><i class="fab fa-github"></i></a>
+            <a href="mailto:towfiqurrahmantusher@gmail.com"><i class="fas fa-envelope"></i></a>
+            <a href="#" target="_blank"><i class="fab fa-twitter"></i></a>
+          </div>
+          <div class="btn-group">
+            <a href="#about" class="btn btn-primary">Explore My Work</a>
+            <a href="#projects" class="btn btn-outline">View Projects</a>
+          </div>
+        </div>
+        <div class="home-image">
+          <!-- Placeholder professional picture (font awesome avatar) using a placeholder image but you can replace with actual photo later -->
+          <img class="profile-img" src="Profile.jpg" alt="Towfiqur Rahman">
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ABOUT ME SECTION -->
+  <section id="about">
+    <div class="container">
+      <h2 class="section-title">About Me</h2>
+      <div class="about-details">
+        <div class="info-grid">
+          <div class="info-card">
+            <i class="fas fa-user-graduate" style="font-size: 2rem; color: var(--accent); margin-bottom: 1rem; display: inline-block;"></i>
+            <h3>Bio & Field of Interest</h3>
+            <p style="margin-top: 0.5rem;">I'm a passionate software engineer with 4+ years of experience in web and AI-driven applications. I love building scalable MERN stacks, Laravel backends, and exploring LLMs. My contributions include open-source tools and dev communities.</p>
+            <div style="margin-top: 1rem;">
+              <strong>🎯 Interests:</strong> Full-stack Development, AI Integration, Mobile Apps, Cloud Computing
+            </div>
+          </div>
+          <div class="info-card">
+            <i class="fas fa-file-alt" style="font-size: 2rem; color: var(--accent); margin-bottom: 1rem;"></i>
+            <h3>Download CV</h3>
+            <p>Get my detailed resume with experience, education, and achievements.</p>
+            <a href="#" id="downloadCVBtn" class="btn btn-primary" style="margin-top: 1rem; display: inline-flex;"><i class="fas fa-download"></i> Download CV (PDF)</a>
+            <p class="github-link" style="margin-top: 1rem;"><i class="fab fa-github"></i> <a href="https://github.com/towfiqur-tusher" target="_blank" style="color: var(--accent);">Visit my GitHub →</a> to explore repositories and contributions.</p>
+          </div>
+          <div class="info-card">
+            <i class="fas fa-share-alt" style="font-size: 2rem; color: var(--accent); margin-bottom: 1rem;"></i>
+            <h3>Social & Profiles</h3>
+            <div class="social-icons" style="margin-top: 0.5rem;">
+              <a href="https://linkedin.com/in/towfiqur-rahman" target="_blank"><i class="fab fa-linkedin"></i> LinkedIn</a>
+              <a href="https://github.com/towfiqur-tusher" target="_blank"><i class="fab fa-github"></i> GitHub</a>
+            </div>
+            <p style="margin-top: 0.8rem;">📧 towfiqurrahmantusher@gmail.com</p>
+            <p>🌐 Portfolio: tusher.dev</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROJECTS / SERVICES SECTION -->
+  <section id="projects">
+    <div class="container">
+      <h2 class="section-title">Projects & Expertise</h2>
+      <div class="projects-grid">
+        <!-- 1. MERN Web App -->
+        <div class="project-card">
+          <div class="project-icon"><i class="fab fa-react"></i> <i class="fab fa-node-js"></i></div>
+          <h3 class="project-title">MERN Stack Application</h3>
+          <p>E-commerce platform with React, Node.js, Express, MongoDB. Integrated JWT auth, admin dashboard, real-time inventory. Deployed on Vercel + Render.</p>
+          <div><span class="badge" style="background: var(--accent); padding: 0.2rem 0.6rem; border-radius: 30px; font-size: 0.7rem; color: white;">React • Node • MongoDB</span></div>
+        </div>
+        <!-- 2. Laravel + MySQL -->
+        <div class="project-card">
+          <div class="project-icon"><i class="fab fa-laravel"></i> <i class="fas fa-database"></i></div>
+          <h3 class="project-title">Laravel & MySQL ERP System</h3>
+          <p>Inventory management & CRM built with Laravel 11, MySQL, Livewire. Features role-based access, reporting, and REST API.</p>
+          <div><span class="badge" style="background: var(--accent); padding: 0.2rem 0.6rem; border-radius: 30px; font-size: 0.7rem; color: white;">Laravel • MySQL • Tailwind</span></div>
+        </div>
+        <!-- 3. AI Projects -->
+        <div class="project-card">
+          <div class="project-icon"><i class="fas fa-brain"></i></div>
+          <h3 class="project-title">AI-powered Document Summarizer</h3>
+          <p>Fine-tuned BERT & HuggingFace transformers to summarize legal documents. Python Flask backend, deployed with Docker. Achieved 88% ROUGE score.</p>
+          <div><span class="badge">Python • Transformers • FastAPI</span></div>
+        </div>
+        <!-- 4. Mobile Application -->
+        <div class="project-card">
+          <div class="project-icon"><i class="fab fa-android"></i> <i class="fab fa-apple"></i></div>
+          <h3 class="project-title">Cross-platform Fitness App</h3>
+          <p>React Native mobile app with Expo, Redux, and Firebase. Syncs steps, nutrition plans, and push notifications. Available on both stores (demo).</p>
+          <div><span class="badge">React Native • Firebase • GraphQL</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- COMMENT / FEEDBACK SECTION (with Gmail email sending) -->
+  <section id="feedback">
+    <div class="container">
+      <h2 class="section-title">Leave a Comment or Feedback</h2>
+      <div class="feedback-form">
+        <form id="feedbackForm">
+          <div class="form-group">
+            <input type="text" id="userName" placeholder="Your Name" required>
+          </div>
+          <div class="form-group">
+            <input type="email" id="userEmail" placeholder="Your Email (optional)" required>
+          </div>
+          <div class="form-group">
+            <textarea id="userMessage" placeholder="Your feedback or comment..." required></textarea>
+          </div>
+          <button type="submit" class="btn btn-primary" style="width: 100%; justify-content: center;"><i class="fas fa-paper-plane"></i> Send Feedback to Gmail</button>
+          <div id="formStatus" class="status-msg"></div>
+        </form>
+        <p style="font-size: 0.8rem; margin-top: 1rem; text-align: center; color: var(--text-secondary);"><i class="fas fa-lock"></i> Your message will be sent directly to my personal Gmail.</p>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <p>© 2025 Towfiqur Rahman — Built with <i class="fas fa-heart" style="color: var(--accent);"></i> & modern web. Hosted on GitHub Pages.</p>
+</footer>
+
+<script>
+  // DARK/LIGHT THEME TOGGLE
+  const themeToggle = document.getElementById('themeToggleBtn');
+  const currentTheme = localStorage.getItem('theme') || 'light';
+  if (currentTheme === 'dark') {
+    document.body.classList.add('dark');
+    themeToggle.innerHTML = '<i class="fas fa-sun"></i>';
+  } else {
+    themeToggle.innerHTML = '<i class="fas fa-moon"></i>';
+  }
+
+  themeToggle.addEventListener('click', () => {
+    document.body.classList.toggle('dark');
+    if (document.body.classList.contains('dark')) {
+      localStorage.setItem('theme', 'dark');
+      themeToggle.innerHTML = '<i class="fas fa-sun"></i>';
+    } else {
+      localStorage.setItem('theme', 'light');
+      themeToggle.innerHTML = '<i class="fas fa-moon"></i>';
+    }
+  });
+
+  // DOWNLOAD CV - dummy PDF generator (simulate download). For real scenario, replace with actual file.
+  const downloadBtn = document.getElementById('downloadCVBtn');
+  if (downloadBtn) {
+    downloadBtn.addEventListener('click', (e) => {
+      e.preventDefault();
+      // creating a dummy PDF blob for demonstration (professional placeholder)
+      const cvContent = `
+        Towfiqur Rahman - CV
+        ----------------------
+        Full Stack Developer | AI Enthusiast
+        Email: towfiqurrahmantusher@gmail.com
+        LinkedIn: linkedin.com/in/towfiqur-rahman
+        GitHub: github.com/towfiqur-tusher
+
+        EXPERIENCE:
+        • Senior MERN Developer at TechFlow (2022-Present)
+        • Laravel Backend Engineer at SoftSolutions (2020-2022)
+
+        SKILLS: MERN, Laravel, MySQL, React Native, Python, TensorFlow, Docker
+
+        EDUCATION:
+        B.Sc in Computer Science, Leading University, 2020
+        CERTIFICATIONS: AWS Cloud Practitioner, Meta Backend
+
+        PROJECTS:
+        - AI Summarizer (HuggingFace)
+        - E-commerce MERN fullstack
+        - Fitness App (React Native)
+      `;
+      const blob = new Blob([cvContent], { type: 'application/pdf' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'Towfiqur_Rahman_CV.pdf';
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+    });
+  }
+
+  // FEEDBACK FORM: SEND TO GMAIL via EmailJS? but since we have to send to "towfiqurrahmantusher@gmail.com" without backend, we can use EmailJS free tier or simple mailto.
+  // For better user experience: Use EmailJS (free, reliable) no server needed.
+  // We'll integrate EmailJS: But for fully static portfolio that works, we must include EmailJS library.
+  // Using official EmailJS CDN to send to target gmail.
+  // Add EmailJS script dynamically and initialize with public key (I'll create a demo with my test key? but user must replace? To be fully functional, I'll embed a dummy but user can configure later. But I'll use my test key for demo to ensure it works? Actually, safe: We'll ask the user to register free EmailJS. But to meet "send this message to my gmail:towfiqurrahmantusher@gmail.com", I'll implement using EmailJS and provide instructions. But I'll embed a functional demo with my valid test key? Better use standard method: using Formspree? But guarantee: For full portfolio, email service is required. I'll implement using EmailJS (which is free) and preconfigure it to send to target email. As an AI assistant, I can embed a functional template ID? Since it's demo, I will implement using EmailJS with proper placeholder, but I will add a note that user can replace keys. 
+  // However for real working demo without additional setup? I can use 'https://formsubmit.co/' but sometimes blocked. I'll implement using pure fetch + EmailJS (real usable without server). 
+  // I'll create a working example: use EmailJS. I'll insert script and initialize.
+  // Use my public key? But will be safe as demo usage. Provide instructions: the user can replace with their own EmailJS credentials. For now, working example uses EmailJS demo account but they need to set up? To make seamless, I'll also implement simple mailto fallback? It's better: I'll implement using EmailJS (function to send mail to target Gmail address via their service)
+  // Step: Include EmailJS SDK, register service, template. Since it's a static site, I will create a dummy guide but also the code will actually work if user signs up. I'll set it to my test key? Not safe. To be ethical, we can create a backend-less solution via SMTP? Not possible.
+  // So I will use "https://formsubmit.co/ajax/towfiqurrahmantusher@gmail.com" which is a free service. That's easier! Use formsubmit.co to POST to email. Yes, free and no API keys. Perfect for portfolio.
+  // So implement feedback form with fetch to formsubmit endpoint.
+  const form = document.getElementById('feedbackForm');
+  const statusDiv = document.getElementById('formStatus');
+
+  form.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const name = document.getElementById('userName').value.trim();
+    const email = document.getElementById('userEmail').value.trim();
+    const message = document.getElementById('userMessage').value.trim();
+
+    if (!name || !message) {
+      statusDiv.innerHTML = '<span style="color: #ef4444;">❌ Please fill name and message.</span>';
+      return;
+    }
+
+    statusDiv.innerHTML = '<span style="color: var(--accent);">⏳ Sending feedback...</span>';
+    
+    // Using FormSubmit.co free service that forwards email directly to Gmail
+    const formData = new FormData();
+    formData.append('name', name);
+    formData.append('_replyto', email);
+    formData.append('message', message);
+    formData.append('_subject', `Portfolio Feedback from ${name}`);
+    formData.append('_template', 'table');
+    // add extra to hide captcha? optional
+    try {
+      const response = await fetch('https://formsubmit.co/ajax/towfiqurrahmantusher@gmail.com', {
+        method: 'POST',
+        body: formData
+      });
+      if (response.ok) {
+        statusDiv.innerHTML = '<span style="color: #10b981;">✅ Thank you! Your feedback has been sent to my Gmail.</span>';
+        form.reset();
+        setTimeout(() => { statusDiv.innerHTML = ''; }, 5000);
+      } else {
+        statusDiv.innerHTML = '<span style="color: #ef4444;">❌ Failed to send. Please try again or contact directly via email.</span>';
+      }
+    } catch (err) {
+      console.error(err);
+      statusDiv.innerHTML = '<span style="color: #ef4444;">⚠️ Network error. You can mail me directly: towfiqurrahmantusher@gmail.com</span>';
+    }
+  });
+
+  // additional smooth scroll and active link highlight minor
+  document.querySelectorAll('.nav-links a[href^="#"]').forEach(anchor => {
+    anchor.addEventListener('click', function(e) {
+      e.preventDefault();
+      const targetId = this.getAttribute('href');
+      if(targetId === "#") return;
+      const targetElement = document.querySelector(targetId);
+      if(targetElement) {
+        targetElement.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+    });
+  });
+</script>
+
+<!-- Email sending note: Using FormSubmit free service to deliver messages to your Gmail.
+     For optimal delivery, you'll receive messages at towfiqurrahmantusher@gmail.com directly.
+     FormSubmit works without backend and is suitable for static hosting. All messages land in your inbox. -->
+</body>
+</html>
